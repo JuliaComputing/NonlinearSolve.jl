@@ -452,7 +452,7 @@ function findmin_caches(prob::AbstractNonlinearProblem, caches)
     return findmin_resids(prob, resids)
 end
 
-@views function findmin_resids(prob::AbstractNonlinearProblem, caches)
+function findmin_resids(prob::AbstractNonlinearProblem, caches)
     norm_fn = prob isa NonlinearLeastSquaresProblem ? Base.Fix2(norm, 2) :
         Base.Fix2(norm, Inf)
     idx = findfirst(Base.Fix2(!==, nothing), caches)
@@ -460,12 +460,14 @@ end
     # atleast one non-`nothing` value
     fx_idx = norm_fn(caches[idx])
     idx == length(caches) && return fx_idx, idx
-    fmin = @closure xᵢ -> begin
-        xᵢ === nothing && return oftype(fx_idx, Inf)
+    for i in (idx + 1):length(caches)
+        xᵢ = caches[i]
+        xᵢ === nothing && continue
         fx = norm_fn(xᵢ)
-        return ifelse(isnan(fx), oftype(fx, Inf), fx)
+        fx = ifelse(isnan(fx), oftype(fx, Inf), fx)
+        if fx < fx_idx
+            fx_idx, idx = fx, i
+        end
     end
-    x_min, x_min_idx = findmin(fmin, caches[(idx + 1):length(caches)])
-    x_min < fx_idx && return x_min, x_min_idx + idx
     return fx_idx, idx
 end

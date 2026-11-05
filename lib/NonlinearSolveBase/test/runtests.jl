@@ -360,6 +360,8 @@ run_tests(;
 
         @safetestset "PolyAlgorithm solution type is concrete (#878)" include("polyalg_solution_type.jl")
 
+        @safetestset "PolyAlgorithm residual selection" include("polyalg_residual_selection.jl")
+
         @safetestset "EnzymeExt algorithms are inactive_type" include("enzyme_inactive_algorithm.jl")
 
         @safetestset "Bounds transform (#955)" include("bounds_transform.jl")
