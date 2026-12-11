@@ -5,6 +5,23 @@ on:
     branches: [master]
     tags: [v*]
   pull_request:
+    paths:
+      - "src/**"
+      - "ext/**"
+      - "Project.toml"
+      - ".github/workflows/Downstream.yml"
+      - "lib/NonlinearSolveBase/src/**"
+      - "lib/NonlinearSolveBase/ext/**"
+      - "lib/NonlinearSolveBase/Project.toml"
+      - "lib/SciMLJacobianOperators/src/**"
+      - "lib/SciMLJacobianOperators/ext/**"
+      - "lib/SciMLJacobianOperators/Project.toml"
+      - "lib/NonlinearSolveFirstOrder/src/**"
+      - "lib/NonlinearSolveFirstOrder/ext/**"
+      - "lib/NonlinearSolveFirstOrder/Project.toml"
+      - "lib/SimpleNonlinearSolve/src/**"
+      - "lib/SimpleNonlinearSolve/ext/**"
+      - "lib/SimpleNonlinearSolve/Project.toml"
 
 concurrency:
   # Skip intermediate builds: always.
@@ -34,4 +51,5 @@ jobs:
       upstream-subdirs: "${{ matrix.package.upstream_subdirs }}"
       group: "${{ matrix.package.group }}"
       julia-version: "1"
+      coverage: false
     secrets: "inherit"
